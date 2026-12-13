@@ -1,9 +1,10 @@
-# SoundBirdQuiz 🦃
+# SoundBirdQuiz 
 
 ![Python](https://img.shields.io/badge/python-3.10%E2%80%933.14-blue?logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
 ![Flet](https://img.shields.io/badge/UI-Flet%201.1.2-purple)
 ![Recordings](https://img.shields.io/badge/recordings-xeno--canto-green)
+![License](https://img.shields.io/badge/license-GPL--3.0-blue)
 
 A flexible quiz for training and testing your knowledge of bird sounds, using recordings from the
 [xeno-canto.org](https://xeno-canto.org) online library.
@@ -189,3 +190,8 @@ These folders are yours alone. If you pass the quiz on, leave them out
 
 Recordings: [xeno-canto.org](https://xeno-canto.org) (licence per recording, see © in the quiz).
 Bird pictures: Wikipedia/Wikimedia Commons (author and licence per picture, see ©) and Lukas Griem.
+
+## License
+
+The code and the bundled images are licensed under the [GNU General Public License v3.0](LICENSE).
+Recordings and Wikipedia images are not part of this repository; they are loaded at runtime and keep their own licenses (shown via © in the quiz).
