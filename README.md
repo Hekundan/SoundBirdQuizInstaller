@@ -1,9 +1,9 @@
 # Sound-BirdQuiz 🐦
 
-[Python](https://img.shields.io/badge/python-3.10–3.14-blue?logo=python&logoColor=white)
-[Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
-[Flet](https://img.shields.io/badge/UI-Flet%201.1.2-purple)
-[Recordings](https://img.shields.io/badge/recordings-xeno--canto-green)
+![Python](https://img.shields.io/badge/python-3.10%E2%80%933.14-blue?logo=python&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
+![Flet](https://img.shields.io/badge/UI-Flet%201.1.2-purple)
+![Recordings](https://img.shields.io/badge/recordings-xeno--canto-green)
 
 A flexible quiz for training and testing your knowledge of bird sounds, using recordings from the
 [xeno-canto.org](https://xeno-canto.org) online library.
