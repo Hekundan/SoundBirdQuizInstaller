@@ -96,10 +96,10 @@ def get_media_size() -> str:
 
 def get_max_length() -> int:
     try:
-        sec = int(get_pref("max_audio_seconds", 0))
+        sec = int(get_pref("max_audio_seconds", 120))
     except (TypeError, ValueError):
-        return 0
-    return sec if sec in MAX_LENGTH_KEYS else 0
+        return 120
+    return sec if sec in MAX_LENGTH_KEYS else 120
 
 
 def get_pref(key: str, default=None):
