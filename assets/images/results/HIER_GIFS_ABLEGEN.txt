@@ -1,0 +1,11 @@
+GIFs (oder Bilder) für die Ergebnisseite. Je nach Prozent richtig wird ein zufälliges Bild aus dem passenden Ordner gezeigt:
+
+  level_1  unter 30 %   "Da waren wohl deine Ohren verstopft!"
+  level_2  30–49 %
+  level_3  50–69 %
+  level_4  70–89 %
+  level_5  ab 90 %      "Du bist ein echter Vogelflüsterer!"
+
+Beispiel: gull.gif nach level_1, flamingos.gif nach level_5. Dateinamen sind egal, mehrere pro Ordner gehen auch.
+Ist ein Ordner leer, erscheint nur der Text.
+Sprüche und Texte ändern: in vogelquiz/i18n.py unter results.level1_title … results.level5_text.
