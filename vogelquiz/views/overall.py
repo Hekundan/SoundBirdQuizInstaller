@@ -1,0 +1,144 @@
+"""Grundeinstellungen: Sprache, API-Key, Gesamtstatistik, Daten zurücksetzen."""
+import flet as ft
+
+from .. import db, ui
+from ..config import (get_max_length, get_media_size, get_min_quality, get_xc_api_key, save_xc_api_key,
+                      set_pref)
+from ..i18n import LANGUAGES, get_language, get_name_mode, set_language, set_name_mode, t
+
+
+def build_overall(page: ft.Page, refresh=None) -> ft.View:
+    sessions, rounds = db.overall_counts()
+    stats_text = ft.Text(t("overall.stats_text", sessions=sessions, rounds=rounds), size=16, color=ui.TEXT)
+
+    # --- Sprache ---
+    def language_changed(e):
+        set_language(language_dropdown.value)
+        if refresh:
+            refresh()            # Seite in der neuen Sprache neu aufbauen
+        ui.snack(page, t("overall.language_saved"))
+
+    def name_mode_changed(e):
+        set_name_mode(name_mode_radio.value)
+        ui.snack(page, t("overall.language_saved"))
+
+    language_dropdown = ft.Dropdown(
+        label=t("overall.ui_language"), value=get_language(), width=260,
+        options=[ft.DropdownOption(key=code, text=name) for code, name in LANGUAGES.items()],
+        on_select=language_changed,
+    )
+    name_mode_radio = ft.RadioGroup(
+        value=get_name_mode(),
+        on_change=name_mode_changed,
+        content=ft.Row(wrap=True, controls=[
+            ft.Radio(value="language", label=t("overall.names_language")),
+            ft.Radio(value="scientific", label=t("overall.names_scientific")),
+        ]),
+    )
+
+    # --- Xeno-Canto ---
+    key_field = ft.TextField(label="Xeno-Canto API-Key", value=get_xc_api_key(), password=True,
+                             can_reveal_password=True, expand=True)
+
+    def save_key(e):
+        save_xc_api_key(key_field.value or "")
+        ui.snack(page, t("overall.key_saved"))
+
+    # --- Statistik zurücksetzen ---
+    def confirm_reset(e):
+        db.reset_all()
+        stats_text.value = t("overall.stats_text", sessions=0, rounds=0)
+        page.pop_dialog()
+        ui.snack(page, t("overall.reset_done"))
+        page.update()
+
+    reset_dialog = ft.AlertDialog(
+        modal=True,
+        title=ft.Text(t("overall.reset_title")),
+        content=ft.Text(t("overall.reset_text")),
+        actions=[ft.TextButton(t("cancel"), on_click=lambda e: page.pop_dialog()),
+                 ft.TextButton(t("overall.delete"), on_click=confirm_reset,
+                               style=ft.ButtonStyle(color=ui.DANGER))],
+    )
+
+    # --- Aufnahmen & Anzeige: gelten für jedes Quiz ---
+    def save_pref(key, convert=str):
+        def handler(e):
+            set_pref(key, convert(e.control.value))
+            ui.snack(page, t("overall.saved"))
+        return handler
+
+    quality_dropdown = ft.Dropdown(
+        label=t("settings.quality_label"), value=get_min_quality() or "all", width=290,
+        options=[ft.DropdownOption(key="all", text=t("settings.quality_all")),
+                 ft.DropdownOption(key="C", text=t("settings.quality_C")),
+                 ft.DropdownOption(key="B", text=t("settings.quality_B")),
+                 ft.DropdownOption(key="A", text=t("settings.quality_A"))],
+        on_select=save_pref("min_quality", lambda v: "" if v == "all" else v),
+    )
+    length_dropdown = ft.Dropdown(
+        label=t("settings.length_label"), value=str(get_max_length()), width=290,
+        options=[ft.DropdownOption(key="0", text=t("settings.length_all")),
+                 ft.DropdownOption(key="15", text=t("settings.length_15")),
+                 ft.DropdownOption(key="30", text=t("settings.length_30")),
+                 *[ft.DropdownOption(key=str(sec), text=t(f"settings.length_{sec}"))
+                   for sec in (60, 120, 180, 240, 300)]],
+        on_select=save_pref("max_audio_seconds", int),
+    )
+    size_dropdown = ft.Dropdown(
+        label=t("settings.size_label"), value=get_media_size(), width=290,
+        options=[ft.DropdownOption(key=k, text=t(f"settings.size_{k}")) for k in ("small", "medium", "large")],
+        on_select=save_pref("media_size"),
+    )
+
+    # --- Rekordlisten löschen ---
+    lists, entries = db.highscore_counts()
+    records_text = ft.Text(t("overall.records_text", lists=lists, entries=entries), size=16, color=ui.TEXT)
+
+    def confirm_records_reset(e):
+        db.delete_highscores()
+        records_text.value = t("overall.records_text", lists=0, entries=0)
+        page.pop_dialog()
+        ui.snack(page, t("records.deleted"))
+        page.update()
+
+    records_dialog = ft.AlertDialog(
+        modal=True,
+        title=ft.Text(t("records.delete_title")),
+        content=ft.Text(t("records.delete_all_text")),
+        actions=[ft.TextButton(t("cancel"), on_click=lambda e: page.pop_dialog()),
+                 ft.TextButton(t("overall.delete"), on_click=confirm_records_reset,
+                               style=ft.ButtonStyle(color=ui.DANGER))],
+    )
+
+    def card(*controls):
+        return ft.Container(width=640, padding=20, bgcolor=ui.BG_LIGHT, border_radius=12,
+                            content=ft.Column(list(controls), spacing=12))
+
+    def heading(text):
+        return ft.Text(text, weight=ft.FontWeight.BOLD, color=ui.TEXT)
+
+    return ft.View(
+        route="/overall_setting", bgcolor=ui.BG, padding=20, scroll=ft.ScrollMode.AUTO,
+        horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+        controls=[
+            ft.Row([ui.back_to_menu(page)]),
+            ui.title(t("overall.title")),
+            card(heading(t("overall.language")),
+                 language_dropdown,
+                 ft.Text(t("overall.species_names"), color=ui.TEXT),
+                 name_mode_radio),
+            card(heading(t("overall.recordings")),
+                 ft.Row(wrap=True, spacing=20, run_spacing=20,
+                        controls=[quality_dropdown, length_dropdown, size_dropdown])),
+            card(heading("Xeno-Canto"),
+                 ft.Text(t("overall.xc_text"), color=ui.TEXT),
+                 ft.Row([key_field, ui.primary_button(t("save"), ft.Icons.SAVE, save_key)])),
+            card(heading(t("overall.stats")), stats_text,
+                 ui.danger_button(t("overall.reset"), ft.Icons.DELETE_FOREVER,
+                                  lambda e: page.show_dialog(reset_dialog))),
+            card(heading(t("overall.records")), records_text,
+                 ui.danger_button(t("overall.records_reset"), ft.Icons.DELETE_FOREVER,
+                                  lambda e: page.show_dialog(records_dialog))),
+        ],
+    )
