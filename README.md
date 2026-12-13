@@ -1,4 +1,4 @@
-# SoundBirdQuiz 
+# Sound-BirdQuiz 🐦
 
 ![Python](https://img.shields.io/badge/python-3.10%E2%80%933.14-blue?logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
@@ -21,51 +21,11 @@ A fun project by Julie Pieper and Lukas Griem.
 
 ---
 
-## Quick start
-
-You need **Python 3.12** (3.10–3.14 also work), an internet connection and a free
-**xeno-canto API key** ([how to get one](#xeno-canto-api-key)).
-Download this repository with the green **Code → Download ZIP** button and unzip it.
-
-**Windows**
-1. Install Python from [python.org](https://www.python.org/downloads/windows/) and tick
-   **“Add python.exe to PATH”** in the installer.
-2. Double-click **`Einrichten.bat`** (one-time setup, takes a few minutes).
-3. Double-click **`Vogelquiz_starten.bat`** to play.
-
-**Linux (Ubuntu / Debian / Mint)**
-```bash
-sudo apt install python3-venv python3-pip libmpv2 libgstreamer-plugins-base1.0-0 gstreamer1.0-plugins-good libsecret-1-0
-bash einrichten.sh     # one-time setup
-bash starten.sh        # play
-```
-(Ubuntu 22.04 / Mint 21: use `libmpv1` instead of `libmpv2`.)
-
-**First start:** click the **gear icon** at the bottom left. Under **Language**, switch the
-**Game language** to English (the quiz starts in German). Under **Xeno-Canto**, paste your API key
-and click **Save**. Then pick **Quiz with 10 random species** and have fun!
-
-> The script names are German: *einrichten* = set up, *starten* = start.
+**Contents:** [Installation](#installation) · [Windows](#windows) · [Linux / Ubuntu](#linux--ubuntu) · [xeno-canto API key](#xeno-canto-api-key) · [Using the quiz](#using-the-quiz) · [Troubleshooting](#troubleshooting) · [License](#license)
 
 ---
 
-## Using the quiz
-
-- **Quiz with new settings:** type species names (comma-separated, in any of the six languages or
-  scientific) or use **Choose list** for a ready-made list. **My problem species** lives there too.
-- **Game mode:** **Free practice**, or **3 lives**, where the game ends after your third mistake.
-  Skipping is free, and your score goes into the record list for that species list.
-- **During the quiz:** keys **1–9, 0, A–Z** pick an answer (arrow keys + Enter work too),
-  **Space** replays the recording and **Enter** moves on. Hover over the **©** to see where and
-  when the recording was made.
-- **Results:** overview, per-species scores, **Confusions** (who you mixed up with whom),
-  species trend and daily stats.
-- **Gear icon (General settings):** language, minimum recording quality, maximum recording length,
-  size of the spectrogram, statistics, and deleting results or record lists.
-
----
-
-## Installation in detail
+## Installation
 
 ### Requirements
 
@@ -74,7 +34,7 @@ and click **Save**. Then pick **Quiz with 10 random species** and have fun!
 | **Windows 10/11** or **Linux** | Linux tested on Ubuntu 24.04 (22.04, Debian 12 and Mint work too) |
 | **Python 3.12** | 3.10 to 3.14 work too |
 | **Internet** | for the setup and for the recordings |
-| **xeno-canto API key** | free, see below |
+| **xeno-canto API key** | free, see [below](#xeno-canto-api-key) |
 
 All Python packages are listed in `requirements.txt` and are installed automatically during setup:
 `flet 1.1.2`, `flet-desktop`, `flet-audio`, `flet-charts` (interface, sound, charts),
@@ -85,6 +45,8 @@ All Python packages are listed in `requirements.txt` and are installed automatic
 | `Einrichten.bat`, `Vogelquiz_starten.bat`, `build_exe.bat` | Windows |
 | `einrichten.sh`, `starten.sh` | Linux |
 | `main.py`, `vogelquiz/`, `data/`, `assets/` | the quiz itself (the same on every system) |
+
+Download this repository with the green **Code → Download ZIP** button and unzip it. The script names are German: *einrichten* = set up, *starten* = start.
 
 ### Windows
 
@@ -130,6 +92,7 @@ python3 -m venv .venv
 
 ### First start
 
+Add your [xeno-canto API key](#xeno-canto-api-key), then pick **Quiz with 10 random species** and have fun!
 On the very first start, Flet (the toolkit the quiz is built with) downloads its program window
 once (about 100 MB), so it takes a little longer.
 
@@ -139,6 +102,22 @@ Without a key there are no recordings.
 1. Register for free at <https://xeno-canto.org> and log in.
 2. Click your name / “Account” at the top. Your **API key** is shown there. Copy it.
 3. In the quiz: **gear icon** at the bottom left → **Xeno-Canto** → paste the key → **Save**.
+
+---
+
+## Using the quiz
+
+- **Quiz with new settings:** type species names (comma-separated, in any of the six languages or
+  scientific) or use **Choose list** for a ready-made list. **My problem species** lives there too.
+- **Game mode:** **Free practice**, or **3 lives**, where the game ends after your third mistake.
+  Skipping is free, and your score goes into the record list for that species list.
+- **During the quiz:** keys **1–9, 0, A–Z** pick an answer (arrow keys + Enter work too),
+  **Space** replays the recording and **Enter** moves on. Hover over the **©** to see where and
+  when the recording was made.
+- **Results:** overview, per-species scores, **Confusions** (who you mixed up with whom),
+  species trend and daily stats.
+- **Gear icon (General settings):** language, minimum recording quality, maximum recording length,
+  size of the spectrogram, statistics, and deleting results or record lists.
 
 ---
 
