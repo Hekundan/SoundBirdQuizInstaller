@@ -10,9 +10,9 @@ A flexible quiz for training and testing your knowledge of bird sounds, using re
 [xeno-canto.org](https://xeno-canto.org) online library.
 
 **Highlights**
-- **Learn from your mistakes:** a confusion matrix shows which species you mix up, and you can practise exactly those species in a targeted quiz
-- **Sonic-similarity lists:** ready-made lists of species that sound alike, plus lists by habitat and taxon, or your own lists
-- **728 European bird species** to choose from
+- Learn from your mistakes: a confusion matrix shows which species you mix up, and you can practise exactly those species in a targeted quiz
+- Sonic-similarity lists: ready-made lists of species that sound alike, plus lists by habitat and taxon, or your own lists
+- 728 European bird species to choose from
 - Spectrogram view
 - Learning-progress graph and per-species scores
 - Choose sound type (song, call, ...), recording quality and length
