@@ -10,15 +10,16 @@ A flexible quiz for training and testing your knowledge of bird sounds, using re
 [xeno-canto.org](https://xeno-canto.org) online library.
 
 **Highlights**
-- Learn from your mistakes: a confusion matrix shows which species you mix up, and you can practise exactly those species in a targeted quiz
-- Sonic-similarity lists: ready-made lists of species that sound alike, plus lists by habitat and taxon, or your own lists
-- 728 European bird species to choose from
-- Spectrogram view
+- Random recordings from the large xeno-canto library, so you learn the species in all its variation, not single recordings
+- Ready-made lists of similar-sounding species, plus lists by habitat and taxon, or your own lists
+- Confusion matrix showing which species you mix up, with targeted practice of exactly those species
+- 728 European bird species, plus German bats (ultrasound slowed down) and grasshoppers
+- Spectrogram view for every recording
 - Learning-progress graph and per-species scores
-- Choose sound type (song, call, ...), recording quality and length
+- Free choice of sound type (song, call, ...), recording quality and length
 - 6 languages for species names and interface (English, German, Italian, Spanish, French, Portuguese)
 
-A fun project by Julie Pieper and Lukas Griem.
+*A fun project by Julie Pieper and Lukas Griem.*
 
 ---
 
