@@ -10,98 +10,64 @@ A flexible quiz for training and testing your knowledge of bird sounds, using re
 [xeno-canto.org](https://xeno-canto.org) online library.
 
 **Highlights**
-- Your own species lists, or predefined lists by habitat, taxon and sonic similarity
-- Extended feedback with a confusion matrix and a learning-progress graph
-- Targeted practice of the species you confuse most
+- **Learn from your mistakes:** a confusion matrix shows which species you mix up, and you can practise exactly those species in a targeted quiz
+- **Sonic-similarity lists:** ready-made lists of species that sound alike, plus lists by habitat and taxon, or your own lists
+- **728 European bird species** to choose from
 - Spectrogram view
-- Targeted selection of sound type, recording quality and more
-- Support for 6 languages (English, German, Italian, Spanish, French, Portuguese)
+- Learning-progress graph and per-species scores
+- Choose sound type (song, call, ...), recording quality and length
+- 6 languages for species names and interface (English, German, Italian, Spanish, French, Portuguese)
 
 A fun project by Julie Pieper and Lukas Griem.
 
 ---
 
-**Contents:** [Installation](#installation) · [Windows](#windows) · [Linux / Ubuntu](#linux--ubuntu) · [xeno-canto API key](#xeno-canto-api-key) · [Using the quiz](#using-the-quiz) · [Troubleshooting](#troubleshooting) · [License](#license)
+**Contents:** [Installation on Windows](#installation-on-windows) · [Installation on Linux / Ubuntu](#installation-on-linux--ubuntu) · [Using the quiz](#using-the-quiz) · [Troubleshooting](#troubleshooting) · [Requirements](#requirements) · [License](#license)
 
 ---
 
-## Installation
+## Installation on Windows
 
-### Requirements
+1. **Download the quiz:** click the green **Code** button at the top of this page → **Download ZIP**.
+   Right-click the downloaded file → **Extract all**, and put the folder somewhere easy to find, e.g. `C:\Sound-BirdQuiz`
+   (not inside OneDrive).
+2. **Install Python 3.12** (the free program the quiz runs on): go to <https://www.python.org/downloads/windows/>
+   and download the “Windows installer (64-bit)”. Start it and **tick “Add python.exe to PATH”** at the very bottom
+   of the first window, then click **Install Now**.
+3. **Set up the quiz:** open the quiz folder and double-click **`Einrichten.bat`** (German for “set up”).
+   A black window opens and installs everything the quiz needs. This takes a few minutes; wait until it says
+   **“Fertig”** (done). You only need to do this once.
+4. **Start the quiz:** double-click **`Vogelquiz_starten.bat`**.
+   Tip: right-click it → **Send to** → **Desktop (create shortcut)**, so you can start it from your desktop next time.
+   On the very first start the quiz downloads its program window once (about 100 MB), so it takes a little longer.
+5. **Get your free xeno-canto key** (needed for the recordings), see [below](#last-step-xeno-canto-api-key).
 
-| | |
-|---|---|
-| **Windows 10/11** or **Linux** | Linux tested on Ubuntu 24.04 (22.04, Debian 12 and Mint work too) |
-| **Python 3.12** | 3.10 to 3.14 work too |
-| **Internet** | for the setup and for the recordings |
-| **xeno-canto API key** | free, see [below](#xeno-canto-api-key) |
+## Installation on Linux / Ubuntu
 
-All Python packages are listed in `requirements.txt` and are installed automatically during setup:
-`flet 1.1.2`, `flet-desktop`, `flet-audio`, `flet-charts` (interface, sound, charts),
-`pandas`, `numpy`, `matplotlib`, `seaborn` (analysis), `requests`, `aiohttp`, `beautifulsoup4` (internet).
-
-| Files | Used for |
-|---|---|
-| `Einrichten.bat`, `Vogelquiz_starten.bat`, `build_exe.bat` | Windows |
-| `einrichten.sh`, `starten.sh` | Linux |
-| `main.py`, `vogelquiz/`, `data/`, `assets/` | the quiz itself (the same on every system) |
-
-Download this repository with the green **Code → Download ZIP** button and unzip it. The script names are German: *einrichten* = set up, *starten* = start.
-
-### Windows
-
-1. Download Python 3.12 from <https://www.python.org/downloads/windows/> (“Windows installer (64-bit)”).
-   In the installer, **tick “Add python.exe to PATH”** at the very bottom, then click “Install Now”.
-2. Double-click **`Einrichten.bat`** in the quiz folder and wait until it says “Fertig” (done).
-   If several Python versions are installed, it picks 3.12 automatically.
-3. Start the quiz with **`Vogelquiz_starten.bat`**.
-   Tip: right-click it → “Send to” → “Desktop (create shortcut)”.
-
-Setting it up by hand instead (open a command prompt in the folder by typing `cmd` into the
-Explorer address bar):
-```bat
-py -m venv .venv
-.venv\Scripts\activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-python main.py
-```
-
-### Linux / Ubuntu
-
-Copy the folder somewhere in your home directory (e.g. `~/Sound-BirdQuiz`) and open a terminal
-there (Ctrl + Alt + T, then `cd ~/Sound-BirdQuiz`).
-
-1. Install the system packages. `python3-venv`/`python3-pip` are needed for the Python environment,
-   `libmpv` and GStreamer for sound, and `libsecret` for the program window:
+1. **Download the quiz:** click the green **Code** button at the top of this page → **Download ZIP**.
+   Unzip it into your home folder, e.g. `~/Sound-BirdQuiz` (not onto a USB stick).
+2. **Open a terminal in the quiz folder:** press **Ctrl + Alt + T** and type `cd ~/Sound-BirdQuiz`.
+3. **Install the system packages** for Python, sound and the program window (asks for your password):
    ```bash
    sudo apt update
    sudo apt install python3 python3-venv python3-pip libmpv2 libgstreamer-plugins-base1.0-0 gstreamer1.0-plugins-good libsecret-1-0
    ```
-   On Ubuntu 22.04 / Mint 21, use `libmpv1` instead of `libmpv2`.
-2. Run `bash einrichten.sh` and wait until it says “Fertig” (done).
-3. Start the quiz with `bash starten.sh`.
+   On Ubuntu 22.04 / Mint 21, write `libmpv1` instead of `libmpv2`.
+4. **Set up the quiz:** type `bash einrichten.sh` (German for “set up”) and wait until it says **“Fertig”** (done).
+   You only need to do this once.
+5. **Start the quiz:** type `bash starten.sh`.
+   On the very first start the quiz downloads its program window once (about 100 MB), so it takes a little longer.
+6. **Get your free xeno-canto key** (needed for the recordings), see below.
 
-Setting it up by hand instead:
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install --upgrade pip
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python main.py
-```
+### Last step: xeno-canto API key
 
-### First start
+The recordings come from [xeno-canto.org](https://xeno-canto.org). To load them, the quiz needs a free personal key:
 
-Add your [xeno-canto API key](#xeno-canto-api-key), then pick **Quiz with 10 random species** and have fun!
-On the very first start, Flet (the toolkit the quiz is built with) downloads its program window
-once (about 100 MB), so it takes a little longer.
-
-### xeno-canto API key
-
-Without a key there are no recordings.
 1. Register for free at <https://xeno-canto.org> and log in.
-2. Click your name / “Account” at the top. Your **API key** is shown there. Copy it.
+2. Click your name / **Account** at the top. Your **API key** is shown there. Copy it.
 3. In the quiz: **gear icon** at the bottom left → **Xeno-Canto** → paste the key → **Save**.
+
+That’s it: pick **Quiz with 10 random species** and have fun!
 
 ---
 
@@ -121,17 +87,6 @@ Without a key there are no recordings.
 
 ---
 
-## Where is my data?
-
-On its first start the quiz creates:
-- `data/user/` with your results, records, settings and API key,
-- `cache/` with downloaded pictures and recordings (safe to delete at any time).
-
-These folders are yours alone. If you pass the quiz on, leave them out
-(on GitHub, `.gitignore` takes care of this automatically).
-
----
-
 ## Troubleshooting
 
 ### Windows
@@ -143,7 +98,7 @@ These folders are yours alone. If you pass the quiz on, leave them out
 | `No module named ...` | The environment is not active (the prompt must start with `(.venv)`), or setup did not finish. Run `Einrichten.bat` again. |
 | The window does not open | Run `Einrichten.bat` again. If that does not help, make sure you unzipped the folder (“Extract all”) and are not starting it from inside the ZIP. |
 | First start: `PermissionError: [WinError 5] … \.flet\client\flet-desktop-…` | Your virus scanner briefly locks Flet’s freshly unpacked files. The quiz retries up to 4 times by itself. If it still fails, close all quiz windows, delete the folder `%USERPROFILE%\.flet\client` (type it into the Explorer address bar) and start again. Don’t double-click the start file several times in a row. |
-| Which Python version? | 3.12 is best. 3.10 to 3.14 work too (tested with 3.14). To switch versions, delete the `.venv` folder and run `Einrichten.bat` again. |
+| Which Python version? | 3.12 is best. 3.10 to 3.14 work too (tested with 3.14). To switch versions, delete the `.venv` folder and run `Einrichten.bat` again. If several versions are installed, `Einrichten.bat` picks 3.12 automatically. |
 | No recordings / xeno-canto error | The API key is missing or wrong. Check your internet connection. xeno-canto is sometimes overloaded, so wait a moment and try again. |
 | No sound | Check the audio output device in Windows. On “Windows N” editions: Settings → Apps → Optional features → install the “Media Feature Pack”. |
 | Many errors while loading bird pictures | Wikipedia slows down too many requests. Wait a moment; pictures that have loaded are kept. |
@@ -153,15 +108,60 @@ These folders are yours alone. If you pass the quiz on, leave them out
 
 | Problem | Solution |
 |---|---|
-| `error while loading shared libraries: libmpv.so…` or `libsecret…` | The system packages are missing. Run the `sudo apt install …` command from step 1 again. |
+| `error while loading shared libraries: libmpv.so…` or `libsecret…` | The system packages are missing. Run the `sudo apt install …` command from step 3 again. |
 | `PermissionError: [Errno 13] Permission denied: …/data/user` | The folder does not belong to you or is not writable (happens after copying with `sudo` or from a USB stick). Run `sudo chown -R $USER:$USER ~/Sound-BirdQuiz` and `chmod -R u+rwX ~/Sound-BirdQuiz` once (adjust the path). If the folder is on a USB stick or a Windows partition, copy it to your home directory first. `einrichten.sh` and `starten.sh` check this and tell you what to do. |
 | The terminal prompt starts with `(base)` (Conda/Miniconda/Anaconda is active) | Usually no problem, because the quiz uses its own Python in `.venv` and `einrichten.sh` picks Ubuntu’s Python. If something still goes wrong: `conda deactivate`, delete `.venv` (`rm -rf .venv`) and run `bash einrichten.sh` again. |
 | `ensurepip is not available` or `venv` fails | `sudo apt install python3-venv python3-pip`, then run `bash einrichten.sh` again. |
 | `Permission denied` for `./einrichten.sh` | Start it with `bash einrichten.sh`; then the file does not need to be executable. |
 | `No module named ...` | Setup did not finish. Run `bash einrichten.sh` again. |
-| The window opens but there is no sound | `gstreamer1.0-plugins-good` from step 1 is missing, or check the volume and output device in your system settings. |
+| The window opens but there is no sound | `gstreamer1.0-plugins-good` from step 3 is missing, or check the volume and output device in your system settings. |
 | No recordings / xeno-canto error | The API key is missing or wrong. Check your internet connection. xeno-canto is sometimes overloaded, so wait a moment and try again. |
 | Many errors while loading bird pictures | Wikipedia slows down too many requests. Wait a moment; pictures that have loaded are kept. |
+
+### Starting fresh
+
+Your results, settings and API key are stored in the `data/user/` folder, downloaded pictures and recordings in `cache/`.
+Delete `cache/` to free space, or both folders to reset the quiz completely.
+
+### Setting it up by hand
+
+If the setup scripts don’t work for you, you can install everything manually from inside the quiz folder.
+
+Windows (open a command prompt in the folder by typing `cmd` into the Explorer address bar):
+```bat
+py -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python main.py
+```
+
+Linux:
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python main.py
+```
+
+### Requirements
+
+| | |
+|---|---|
+| **Windows 10/11** or **Linux** | Linux tested on Ubuntu 24.04 (22.04, Debian 12 and Mint work too) |
+| **Python 3.12** | 3.10 to 3.14 work too |
+| **Internet** | for the setup and for the recordings |
+| **xeno-canto API key** | free, see [above](#last-step-xeno-canto-api-key) |
+
+All Python packages are listed in `requirements.txt` and are installed automatically during setup:
+`flet 1.1.2`, `flet-desktop`, `flet-audio`, `flet-charts` (interface, sound, charts),
+`pandas`, `numpy`, `matplotlib`, `seaborn` (analysis), `requests`, `aiohttp`, `beautifulsoup4` (internet).
+
+| Files | Used for |
+|---|---|
+| `Einrichten.bat`, `Vogelquiz_starten.bat`, `build_exe.bat` | Windows |
+| `einrichten.sh`, `starten.sh` | Linux |
+| `main.py`, `vogelquiz/`, `data/`, `assets/` | the quiz itself (the same on every system) |
 
 ---
 
