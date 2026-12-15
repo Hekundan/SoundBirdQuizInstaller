@@ -1,0 +1,59 @@
+name: Windows build
+
+on:
+  workflow_dispatch:
+  push:
+    # pyinstaller: this branch, so pushing it already produces an exe. Safe to drop after merge.
+    branches: [main, pyinstaller]
+    paths-ignore:
+      - "**/*.md"
+      - "LICENSE"
+  release:
+    types: [published]
+
+concurrency:
+  group: windows-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: SoundBirdQuiz.exe
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-build.txt
+
+      - name: Install the quiz and PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt -r requirements-build.txt
+
+      - name: Build SoundBirdQuiz.exe
+        run: python tools/build_exe.py
+
+      - name: Upload the executable
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/SoundBirdQuiz.exe
+          if-no-files-found: error
+          archive: false
+
+      - name: Attach the executable to the GitHub release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/SoundBirdQuiz.exe --clobber

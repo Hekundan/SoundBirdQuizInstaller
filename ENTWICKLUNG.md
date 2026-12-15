@@ -159,8 +159,10 @@ In `data/species_lists.json` einfach einen Eintrag ergänzen, das Menü baut sic
 ## Als .exe für andere Windows-Laptops
 
 1. `Europ_Species_4.csv` liegt in `data\`, Menübilder in `assets\images\menu\`, optional ein Icon als `assets\icon.ico`.
-2. `build_exe.bat` doppelklicken. Das legt eine eigene Build-Umgebung `.venv-build` an, installiert alles und ruft `flet pack` auf.
+2. `build_exe.bat` doppelklicken. Das legt eine eigene Build-Umgebung `.venv-build` an, installiert `requirements.txt` und `requirements-build.txt` (PyInstaller 6.22.3 und `flet-cli` 1.1.2) und ruft `tools\build_exe.py` auf. Das Skript behebt den bekannten Fehler in flet-cli 1.1.2 und startet `flet pack`.
 3. Ergebnis: `dist\SoundBirdQuiz.exe`. Diese eine Datei kann auf jeden Windows-10/11-Laptop kopiert werden, dort ist kein Python nötig.
+
+Dieselbe `.exe` baut GitHub unter **Actions → Windows build** (Push auf `main` oder `pyinstaller`, ein Release, oder auf Knopfdruck). Bei einem Release wird `SoundBirdQuiz.exe` an den Release angehängt. Der Build läuft nur auf einem Windows-Runner: `flet pack` kann von macOS oder Linux aus keine Windows-`.exe` erzeugen.
 
 In der .exe werden Ergebnisse, Einstellungen, API-Key und Bild-Cache unter
 `C:\Users\<Name>\AppData\Local\SoundBirdQuiz\` gespeichert (der Programmordner einer .exe ist nur temporär).
@@ -169,7 +171,7 @@ Jede Person trägt beim ersten Start ihren eigenen Xeno-Canto API-Key über das 
 Hinweise:
 - Die .exe ist groß (ca. 150–250 MB), weil Python, pandas, matplotlib und der Flet-Client enthalten sind. Der erste Start dauert ein paar Sekunden.
 - Windows zeigt bei unsignierten Programmen „Der Computer wurde durch Windows geschützt“: auf „Weitere Informationen“ → „Trotzdem ausführen“ klicken.
-- Meckert ein Virenscanner, statt einer Einzeldatei einen Ordner bauen: in `build_exe.bat` hinter `-y` noch `--onedir` ergänzen und dann den ganzen Ordner `dist\SoundBirdQuiz\` weitergeben.
+- Meckert ein Virenscanner, statt einer Einzeldatei einen Ordner bauen: in `tools/build_exe.py` beim `flet pack`-Aufruf `--onedir` ergänzen und dann den ganzen Ordner `dist\SoundBirdQuiz\` weitergeben.
 - Offizielle Alternative mit Installer-Ordner: `flet build windows` (braucht Visual Studio 2022 mit „Desktopentwicklung mit C++“; Einstellungen stehen in `pyproject.toml`).
 
 ## Sprache

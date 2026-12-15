@@ -29,6 +29,12 @@ A flexible quiz for training and testing your knowledge of bird sounds, using re
 
 ## Installation on Windows
 
+You can use a ready-made program, or install from the source code.
+
+**Ready-made program.** Download `SoundBirdQuiz.exe` from the latest [release](https://github.com/JuliePi/SoundBirdQuiz/releases). The same file is attached to every successful run of the [Windows build](https://github.com/JuliePi/SoundBirdQuiz/actions/workflows/build-windows.yml): open the run, then download the `SoundBirdQuiz.exe` artifact. Put the file in its own folder, for example `C:\Sound-BirdQuiz` (not inside OneDrive), and double-click it. Windows may show “The computer was protected”: click **More info**, then **Run anyway**. On the first start the quiz downloads its program window once (about 100 MB). Then get your free xeno-canto key, see [below](#last-step-xeno-canto-api-key).
+
+**From the source code:**
+
 1. **Download the quiz:** click the green **Code** button at the top of this page → **Download ZIP**.
    Right-click the downloaded file → **Extract all**, and put the folder somewhere easy to find, e.g. `C:\Sound-BirdQuiz`
    (not inside OneDrive).
@@ -157,10 +163,12 @@ python3 -m venv .venv
 All Python packages are listed in `requirements.txt` and are installed automatically during setup:
 `flet 1.1.2`, `flet-desktop`, `flet-audio`, `flet-charts` (interface, sound, charts),
 `pandas`, `numpy`, `matplotlib`, `seaborn` (analysis), `requests`, `aiohttp`, `beautifulsoup4` (internet).
+`requirements-build.txt` (PyInstaller and `flet-cli`) is only needed to build `SoundBirdQuiz.exe`.
 
 | Files | Used for |
 |---|---|
 | `Einrichten.bat`, `Vogelquiz_starten.bat`, `build_exe.bat` | Windows |
+| `.github/workflows/build-windows.yml` | builds `SoundBirdQuiz.exe` on GitHub |
 | `einrichten.sh`, `starten.sh` | Linux |
 | `main.py`, `vogelquiz/`, `data/`, `assets/` | the quiz itself (the same on every system) |
 
