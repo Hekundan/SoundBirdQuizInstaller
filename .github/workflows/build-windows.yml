@@ -1,18 +1,11 @@
-name: Windows build
+name: Release builds
 
 on:
-  workflow_dispatch:
-  push:
-    # pyinstaller: this branch, so pushing it already produces an exe. Safe to drop after merge.
-    branches: [main, pyinstaller]
-    paths-ignore:
-      - "**/*.md"
-      - "LICENSE"
   release:
     types: [published]
 
 concurrency:
-  group: windows-build-${{ github.ref }}
+  group: release-build-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -20,9 +13,19 @@ permissions:
 
 jobs:
   build:
-    name: SoundBirdQuiz.exe
-    runs-on: windows-latest
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: SoundBirdQuiz.exe
+            upload: dist/SoundBirdQuiz.exe
+          - os: macos-latest
+            name: SoundBirdQuiz-macOS
+            upload: dist/SoundBirdQuiz-macOS.zip
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -41,19 +44,22 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt -r requirements-build.txt
 
-      - name: Build SoundBirdQuiz.exe
+      - name: Build SoundBirdQuiz
         run: python tools/build_exe.py
 
-      - name: Upload the executable
+      - name: Zip the Mac app
+        if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent dist/SoundBirdQuiz.app dist/SoundBirdQuiz-macOS.zip
+
+      - name: Upload the build
         uses: actions/upload-artifact@v7
         with:
-          path: dist/SoundBirdQuiz.exe
+          name: ${{ matrix.name }}
+          path: ${{ matrix.upload }}
           if-no-files-found: error
           archive: false
 
-      - name: Attach the executable to the GitHub release
-        if: github.event_name == 'release'
+      - name: Attach the build to the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: pwsh
-        run: gh release upload "${{ github.event.release.tag_name }}" dist/SoundBirdQuiz.exe --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" "${{ matrix.upload }}" --clobber

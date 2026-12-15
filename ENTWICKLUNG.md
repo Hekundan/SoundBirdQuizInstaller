@@ -162,10 +162,14 @@ In `data/species_lists.json` einfach einen Eintrag ergänzen, das Menü baut sic
 2. `build_exe.bat` doppelklicken. Das legt eine eigene Build-Umgebung `.venv-build` an, installiert `requirements.txt` und `requirements-build.txt` (PyInstaller 6.22.3 und `flet-cli` 1.1.2) und ruft `tools\build_exe.py` auf. Das Skript behebt den bekannten Fehler in flet-cli 1.1.2 und startet `flet pack`.
 3. Ergebnis: `dist\SoundBirdQuiz.exe`. Diese eine Datei kann auf jeden Windows-10/11-Laptop kopiert werden, dort ist kein Python nötig.
 
-Dieselbe `.exe` baut GitHub unter **Actions → Windows build** (Push auf `main` oder `pyinstaller`, ein Release, oder auf Knopfdruck). Bei einem Release wird `SoundBirdQuiz.exe` an den Release angehängt. Der Build läuft nur auf einem Windows-Runner: `flet pack` kann von macOS oder Linux aus keine Windows-`.exe` erzeugen.
+Dieselbe `.exe` und eine macOS-App baut GitHub unter **Actions → Release builds**, sobald ein Release veröffentlicht wird, und hängt beide an diesen Release. `flet pack` baut immer nur für das System des Runners, deshalb laufen ein Windows- und ein macOS-Job. Die Download-Links der neuesten Version bleiben gleich:
 
-In der .exe werden Ergebnisse, Einstellungen, API-Key und Bild-Cache unter
-`C:\Users\<Name>\AppData\Local\SoundBirdQuiz\` gespeichert (der Programmordner einer .exe ist nur temporär).
+- Windows: `https://github.com/JuliePi/SoundBirdQuiz/releases/latest/download/SoundBirdQuiz.exe`
+- macOS (Apple Silicon): `https://github.com/JuliePi/SoundBirdQuiz/releases/latest/download/SoundBirdQuiz-macOS.zip`
+
+Die macOS-Datei ist ein Zip mit `SoundBirdQuiz.app`. Sie ist nicht bei Apple notarisiert; Nutzer entfernen beim ersten Start die Quarantäne (siehe README). `tools/fix_flet_pack.py` lässt auf dem Mac die Berechtigungen des Flet-Clients stehen, sonst kann das gepackte Quiz kein Netz und keinen Ton benutzen.
+
+In der gepackten App liegen Ergebnisse, Einstellungen, API-Key und Bild-Cache im Benutzerprofil (der Programmordner ist nur temporär): unter Windows in `C:\Users\<Name>\AppData\Local\SoundBirdQuiz\`, unter macOS in `~/Library/Application Support/SoundBirdQuiz/`.
 Jede Person trägt beim ersten Start ihren eigenen Xeno-Canto API-Key über das Zahnrad ein.
 
 Hinweise:

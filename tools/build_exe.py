@@ -1,9 +1,10 @@
-"""Baut dist/SoundBirdQuiz.exe mit flet pack (PyInstaller).
+"""Baut das Quiz mit flet pack (PyInstaller) für das System, auf dem es läuft.
 
+Unter Windows entsteht dist/SoundBirdQuiz.exe, unter macOS dist/SoundBirdQuiz.app.
 Voraussetzung: requirements.txt und requirements-build.txt sind installiert.
-build_exe.bat richtet dafür die Umgebung .venv-build ein. Die GitHub-Action
-„Windows build“ ruft dieses Skript auf einem Windows-Runner auf.
-flet pack kann nicht von macOS oder Linux aus eine Windows-.exe erzeugen.
+build_exe.bat richtet dafür unter Windows die Umgebung .venv-build ein.
+Die GitHub-Action „Release builds“ ruft dieses Skript auf einem Windows-
+und einem macOS-Runner auf. flet pack kann nicht für ein anderes System bauen.
 """
 import shutil
 import subprocess
@@ -85,10 +86,11 @@ def run(cmd: list[str]) -> None:
 
 
 def main() -> None:
-    if sys.platform != "win32":
+    if sys.platform not in ("win32", "darwin"):
         raise SystemExit(
-            "SoundBirdQuiz.exe lässt sich nur unter Windows bauen.\n"
-            "flet pack ist kein Cross-Compiler. Auf GitHub: Actions → Windows build."
+            "flet pack baut nur für das System, auf dem es läuft:\n"
+            "Windows ergibt SoundBirdQuiz.exe, macOS ergibt SoundBirdQuiz.app.\n"
+            "Auf GitHub: Actions → Release builds."
         )
 
     lists = ROOT / "data" / "species_lists.json"
@@ -99,27 +101,37 @@ def main() -> None:
 
     run([sys.executable, str(ROOT / "tools" / "fix_flet_pack.py")])
 
-    icon = ROOT / "assets" / "icon.ico"
-    icon_args = ["--icon", "assets/icon.ico"] if icon.is_file() else []
     cmd = [
         flet_command(),
         "pack",
         "main.py",
-        *icon_args,
         "--name",
         "SoundBirdQuiz",
         "--product-name",
         meta["product"],
         "--product-version",
         meta["version"],
-        "--file-version",
-        meta["version"],
-        "--file-description",
-        meta["description"],
-        "--company-name",
-        meta["company"],
         "--copyright",
         meta["copyright"],
+    ]
+    if sys.platform == "win32":
+        icon = ROOT / "assets" / "icon.ico"
+        if icon.is_file():
+            cmd.extend(["--icon", "assets/icon.ico"])
+        cmd.extend([
+            "--file-version",
+            meta["version"],
+            "--file-description",
+            meta["description"],
+            "--company-name",
+            meta["company"],
+        ])
+    else:
+        icon = ROOT / "assets" / "icon.icns"
+        if icon.is_file():
+            cmd.extend(["--icon", "assets/icon.icns"])
+        cmd.extend(["--bundle-id", "org.soundbirdquiz.app"])
+    cmd.extend([
         "--add-data",
         "assets:assets",
         "--add-data",
@@ -127,15 +139,23 @@ def main() -> None:
         "--add-data",
         "data/species_lists.json:data",
         "--yes",
-    ]
+    ])
 
     print("Running:", subprocess.list2cmdline(cmd))
     run(cmd)
 
-    exe = ROOT / "dist" / "SoundBirdQuiz.exe"
-    if not exe.is_file():
-        raise SystemExit("FEHLER: dist/SoundBirdQuiz.exe wurde nicht erzeugt.")
-    print(f"Fertig: {exe} ({exe.stat().st_size / (1024 * 1024):.1f} MB)")
+    if sys.platform == "win32":
+        built = ROOT / "dist" / "SoundBirdQuiz.exe"
+        missing = "FEHLER: dist/SoundBirdQuiz.exe wurde nicht erzeugt."
+    else:
+        built = ROOT / "dist" / "SoundBirdQuiz.app"
+        missing = "FEHLER: dist/SoundBirdQuiz.app wurde nicht erzeugt."
+    if not built.exists():
+        raise SystemExit(missing)
+    size = built.stat().st_size if built.is_file() else sum(
+        path.stat().st_size for path in built.rglob("*") if path.is_file()
+    )
+    print(f"Fertig: {built} ({size / (1024 * 1024):.1f} MB)")
 
 
 if __name__ == "__main__":
